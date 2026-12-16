@@ -1,0 +1,16 @@
+
+# Configurations privées
+/config/config.local.php
+/config/mail.php
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Journaux
+*.log
+/logs/
+
+# Fichiers temporaires
+*.tmp
+*.bak
