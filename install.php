@@ -1,8 +1,21 @@
 
 <?php
 
+
 // Connexion à la base de données
 require_once "config/database.php";
+
+// Vérifier si l'installation a déjà été effectuée
+$verification = mysqli_query(
+    $connexion,
+    "SHOW TABLES LIKE 'users'"
+);
+
+if ($verification && mysqli_num_rows($verification) > 0) {
+    http_response_code(403);
+    exit("Installation déjà effectuée. Accès interdit.");
+}
+
 
 // Création de la table users
 $sql_users = "CREATE TABLE IF NOT EXISTS users (
